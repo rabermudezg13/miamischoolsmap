@@ -34,11 +34,15 @@ function safe(value = "") {
 }
 
 function classify(record) {
-  const text = `${record.type || ""} ${record.grades || ""} ${record.name || ""}`.toLowerCase();
+  const type = (record.type || "").trim().toLowerCase();
+  const text = `${record.grades || ""} ${record.name || ""}`.toLowerCase();
   if (/k[-– ]?8|pk[-– ]?8/.test(text)) return "k8";
-  if (/elementary|elem|primary|^e$/.test(text)) return "elementary";
-  if (/middle|junior|^m$/.test(text)) return "middle";
-  if (/senior high|high school|\bhigh\b|^sr$/.test(text)) return "high";
+  if (type === "e" || type === "elementary") return "elementary";
+  if (type === "m" || type === "middle") return "middle";
+  if (type === "s" || type === "sr" || type === "high") return "high";
+  if (/elementary|elem|primary/.test(text)) return "elementary";
+  if (/middle|junior/.test(text)) return "middle";
+  if (/senior high|high school|\bhigh\b/.test(text)) return "high";
   return "other";
 }
 
